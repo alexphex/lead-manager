@@ -108,12 +108,55 @@ class Lead_Manager_API {
         update_post_meta( $post_id, '_lead_email', $email );
         update_post_meta( $post_id, '_lead_status', 'new' );
 
+        // Schedule background CRM sync.
+        $scheduler = new Lead_Manager_Scheduler();
+        $scheduler->schedule_sync( $post_id, $email, $name );
+
+        // Send email notification to admin.
+        $this->notify_admin( $post_id, $name, $email );
+
         return new WP_REST_Response(
             array(
                 'success' => true,
                 'message' => esc_html__( 'Thank you! We will contact you soon.', 'lead-manager' ),
             ),
             201
+        );
+    }
+
+    /**
+     * Send email notification to site admin.
+     *
+     * @param int    $post_id Lead post ID.
+     * @param string $name    Lead name.
+     * @param string $email   Lead email.
+     * @return void
+     */
+    private function notify_admin( int $post_id, string $name, string $email ): void {
+        $admin_email = get_option( 'admin_email' );
+        $site_name   = get_bloginfo( 'name' );
+        $lead_url    = admin_url( 'post.php?post=' . $post_id . '&action=edit' );
+
+        $subject = sprintf(
+            /* translators: %s: site name */
+            __( '[%s] New Lead Received', 'lead-manager' ),
+            $site_name
+        );
+
+        ob_start();
+        ?>
+        <h2>New Lead Received</h2>
+        <p><strong>Name:</strong> <?php echo esc_html( $name ); ?></p>
+        <p><strong>Email:</strong> <?php echo esc_html( $email ); ?></p>
+        <p><a href="<?php echo esc_url( $lead_url ); ?>">View Lead in Dashboard</a></p>
+        <?php
+        $message = ob_get_clean();
+
+        wp_mail(
+            $admin_email,
+            $subject,
+            $message,
+            array( 'Content-Type: text/html; charset=UTF-8' )
         );
     }
 

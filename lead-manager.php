@@ -50,5 +50,6 @@ function lead_manager_init(): void {
     new Lead_Manager_CPT();
     new Lead_Manager_API();
     new Lead_Manager_Shortcode();
+    new Lead_Manager_Scheduler();
 }
 add_action( 'plugins_loaded', 'lead_manager_init' );
