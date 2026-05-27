@@ -1,0 +1,77 @@
+/* Lead Capture Form */
+.lead-form-wrapper {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 32px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+}
+
+.lead-form__title {
+    font-size: 24px;
+    color: #1a1a2e;
+    margin-bottom: 24px;
+}
+
+.lead-form__field {
+    margin-bottom: 16px;
+}
+
+.lead-form__label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 6px;
+}
+
+.lead-form__input {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 16px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    transition: border-color 0.3s ease;
+    outline: none;
+}
+
+.lead-form__input:focus {
+    border-color: #e94560;
+}
+
+.lead-form__submit {
+    width: 100%;
+    padding: 12px 24px;
+    background-color: #e94560;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.lead-form__submit:hover {
+    opacity: 0.85;
+}
+
+.lead-form__submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.lead-form__message {
+    margin-top: 12px;
+    font-size: 14px;
+    min-height: 20px;
+}
+
+.lead-form__message--success {
+    color: #2e7d32;
+}
+
+.lead-form__message--error {
+    color: #c62828;
+}
