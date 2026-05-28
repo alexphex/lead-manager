@@ -5,7 +5,7 @@
  * Description: Captures leads from frontend forms, stores them as CPT, and sends data to CRM via background tasks.
  * Version:     1.0.0
  * Author:      alex_dev
- * Author URI:  https://github.com/YOUR_USERNAME
+ * Author URI:  https://github.com/alexphex
  * License:     GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: lead-manager
