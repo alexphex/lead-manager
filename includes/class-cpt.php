@@ -71,7 +71,7 @@ class Lead_Manager_CPT {
      */
     public function set_columns( array $columns ): array {
         return array(
-            'cb'           => $columns['cb'],
+            'cb'           => $columns['cb'], //check box
             'title'        => esc_html__( 'Name', 'lead-manager' ),
             'lead_email'   => esc_html__( 'Email', 'lead-manager' ),
             'lead_status'  => esc_html__( 'Status', 'lead-manager' ),

@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Smart Lead Manager
- * Plugin URI:  https://github.com/YOUR_USERNAME/lead-manager
+ * Plugin URI:  https://github.com/alexphex/lead-manager
  * Description: Captures leads from frontend forms, stores them as CPT, and sends data to CRM via background tasks.
  * Version:     1.0.0
  * Author:      alex_dev
